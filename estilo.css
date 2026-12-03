@@ -292,3 +292,228 @@ footer a {
     grid-template-columns: 2fr 1fr;
   }
 }
+
+/* ============================================================
+   Atividade 3 — Catálogo dinâmico (catalogo.html)
+   ============================================================ */
+
+/* garante que o atributo hidden vença qualquer "display" definido abaixo */
+.pagina-catalogo [hidden] {
+  display: none !important;
+}
+
+.pagina-catalogo {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.filtros .campo label {
+  margin-top: 0;
+}
+
+.campo-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-bottom: 0.6rem;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  accent-color: #2c4a3e;
+}
+
+button.secundario {
+  background-color: #ffffff;
+  color: #2c4a3e;
+  border: 2px solid #2c4a3e;
+  justify-self: start;
+}
+
+button.secundario:hover {
+  background-color: #ebe6db;
+}
+
+.contador {
+  font-weight: 700;
+  color: #2c4a3e;
+  margin: 1rem 0 0.5rem;
+}
+
+/* Resumo calculado com reduce */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.resumo > div {
+  background-color: #ebe6db;
+  border: 1px solid #d5cfc2;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+.resumo dt {
+  font-size: 0.8125rem;
+  color: #525955;
+}
+
+.resumo dd {
+  margin: 0;
+  font-weight: 700;
+  color: #1f2421;
+}
+
+/* Avisos (erro e "nenhum resultado") */
+.aviso {
+  background-color: #fff6e5;
+  border: 1px solid #e0a96d;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+.aviso-erro {
+  background-color: #fdecea;
+  border-color: #c0392b;
+  color: #7a1f16;
+}
+
+/* Cartões */
+.lista-cartoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #dfd9ce;
+  border-left: 6px solid #cfc8ba;
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* dinossauros encontrados no Brasil ganham borda dourada (atributo data-brasil) */
+.cartao[data-brasil="true"] {
+  border-left-color: #b57c3a;
+}
+
+.cartao h3 {
+  margin: 0;
+  color: #6e4722;
+}
+
+.cartao .cientifico {
+  margin: 0.1rem 0 0.5rem;
+  color: #525955;
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+}
+
+.selo {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background-color: #ebe6db;
+  color: #3a403d;
+}
+
+.selo.brasil {
+  background-color: #6e4722;
+  color: #ffffff;
+}
+
+.selo[hidden] {
+  display: none;
+}
+
+.cartao .dados {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+.cartao .tags {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cartao .tags li {
+  font-size: 0.8125rem;
+  border: 1px solid #cfc8ba;
+  border-radius: 4px;
+  padding: 0 0.4rem;
+  color: #3a403d;
+}
+
+button.fav {
+  margin-top: auto;
+  align-self: flex-start;
+  background-color: #ffffff;
+  color: #2c4a3e;
+  border: 2px solid #2c4a3e;
+  padding: 0.4rem 1rem;
+}
+
+button.fav:hover {
+  background-color: #ebe6db;
+}
+
+button.fav[aria-pressed="true"] {
+  background-color: #2c4a3e;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .filtros {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .lista-cartoes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .lista-cartoes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

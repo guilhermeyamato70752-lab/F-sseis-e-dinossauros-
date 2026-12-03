@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Dinossauros e Fósseis | PaleoMundo</title>
+  <meta name="description" content="Catálogo interativo de dinossauros: busque, filtre por grupo, ordene por idade ou tamanho e salve seus favoritos, incluindo os dinossauros do Brasil.">
+  <link rel="canonical" href="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/catalogo.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catálogo de Dinossauros e Fósseis | PaleoMundo">
+  <meta property="og:description" content="Busque, filtre e ordene dinossauros da Era Mesozoica e salve seus favoritos.">
+  <meta property="og:image" content="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/img/og-paleomundo.jpg">
+  <meta property="og:url" content="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/catalogo.html">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" href="icon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Catálogo de Dinossauros — PaleoMundo",
+    "description": "Catálogo interativo de dinossauros da Era Mesozoica, com busca, filtros, ordenação e favoritos.",
+    "url": "https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/catalogo.html",
+    "inLanguage": "pt-BR"
+  }
+  </script>
+
+  <script src="catalogo.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container topo">
+      <h1>PaleoMundo: Fósseis e Dinossauros</h1>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre-paleontologia.html">Sobre e Sítios</a></li>
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a href="index.html#destaques">Destaques</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container pagina-catalogo">
+    <main id="conteudo">
+      <section aria-labelledby="t-catalogo">
+        <h2 id="t-catalogo">Catálogo de Dinossauros</h2>
+        <p>Dados carregados de um arquivo JSON próprio. Busque pelo nome, filtre por grupo, ordene e marque seus favoritos: eles continuam salvos quando você volta ao site.</p>
+
+        <form id="filtros" class="filtros" role="search" aria-label="Filtros do catálogo">
+          <div class="campo">
+            <label for="busca">Buscar</label>
+            <input id="busca" name="busca" type="search" placeholder="nome, local ou característica" autocomplete="off">
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Grupo</label>
+            <select id="categoria" name="categoria">
+              <option value="">Todos os grupos</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="ordem">Ordenar por</label>
+            <select id="ordem" name="ordem">
+              <option value="nome">Nome (A–Z)</option>
+              <option value="idade-desc">Mais antigos primeiro</option>
+              <option value="idade-asc">Mais recentes primeiro</option>
+              <option value="tamanho-desc">Maiores primeiro</option>
+              <option value="tamanho-asc">Menores primeiro</option>
+            </select>
+          </div>
+
+          <div class="campo-check">
+            <label class="check"><input type="checkbox" name="soBrasil"> Só do Brasil</label>
+            <label class="check"><input type="checkbox" name="soFavoritos"> Só favoritos</label>
+          </div>
+
+          <button type="reset" class="secundario">Limpar filtros</button>
+        </form>
+
+        <p id="erro" class="aviso aviso-erro" role="alert" hidden></p>
+
+        <p id="contador" class="contador" role="status" aria-live="polite" aria-atomic="true">Carregando catálogo…</p>
+
+        <dl id="resumo" class="resumo" aria-label="Resumo dos dinossauros exibidos" hidden>
+          <div><dt>Comprimento médio</dt><dd id="r-media"></dd></div>
+          <div><dt>Maior</dt><dd id="r-maior"></dd></div>
+          <div><dt>Menor</dt><dd id="r-menor"></dd></div>
+          <div><dt>Mais antigo</dt><dd id="r-antigo"></dd></div>
+          <div><dt>Favoritos exibidos</dt><dd id="r-fav"></dd></div>
+        </dl>
+
+        <p id="vazio" class="aviso" hidden>Nenhum dinossauro encontrado com esses filtros. Tente outra busca ou clique em “Limpar filtros”.</p>
+
+        <ul id="lista" class="lista-cartoes"></ul>
+      </section>
+    </main>
+  </div>
+
+  <template id="tpl-dino">
+    <li class="cartao">
+      <h3 class="nome"></h3>
+      <p class="cientifico"><em></em></p>
+      <p class="selos">
+        <span class="selo grupo"></span>
+        <span class="selo periodo"></span>
+        <span class="selo brasil" hidden>Brasil</span>
+      </p>
+      <ul class="dados">
+        <li class="idade"></li>
+        <li class="tamanho"></li>
+        <li class="dieta"></li>
+        <li class="descoberta"></li>
+      </ul>
+      <ul class="tags"></ul>
+      <button type="button" class="fav" aria-pressed="false">☆ Favoritar</button>
+    </li>
+  </template>
+
+  <footer>
+    <div class="container">
+      <address>Contato: <a href="mailto:contato@paleomundo.exemplo.com">contato@paleomundo.exemplo.com</a></address>
+      <p><small>&copy; <time datetime="2026">2026</time> PaleoMundo · Linguagem de Script para Web</small></p>
+    </div>
+  </footer>
+</body>
+</html>
