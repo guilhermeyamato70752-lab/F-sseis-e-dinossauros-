@@ -12,6 +12,7 @@ Nesta etapa foi desenvolvida a página inicial do projeto utilizando exclusivame
 - Três artigos em destaque utilizando `figure`, `figcaption`, atributos `alt` descritivos e dimensões (`width` e `height`).
 - Tabela de períodos geológicos estruturada com `caption`, `thead`, `tbody` e `th` com `scope`.
 - Formulário de contato acessível agrupado com `fieldset`/`legend` e todos os campos associados a `label`.
+  *(Na Atividade 4 o formulário foi movido para `contato.html` e ganhou validação por atributos.)*
 
 ### Validação W3C
 ![Print do validador W3C com zero erros](img/validacao-w3c.png)
@@ -57,7 +58,7 @@ Nova página [`catalogo.html`](catalogo.html) (com link no menu das três págin
 Também foram usados: delegação de eventos (um único ouvinte de clique para todos os botões de favorito), `aria-pressed` nos botões, filtros extras "Só do Brasil" e "Só favoritos" e `data-brasil` para destacar com borda dourada os dinossauros encontrados no Brasil.
 
 ### Campos do `dados.json`
-Cada item do array representa um dinossauro:
+Cada item do array representa um dinossauro (13 campos):
 
 | Campo | Tipo | Descrição | Exemplo |
 | :--- | :--- | :--- | :--- |
@@ -71,10 +72,79 @@ Cada item do array representa um dinossauro:
 | `dieta` | string | `Carnívoro` ou `Herbívoro` | `"Herbívoro"` |
 | `brasil` | boolean | `true` se há fósseis da espécie encontrados no Brasil | `true` |
 | `tags` | array de strings | Características e palavras-chave (usadas na busca) | `["titanossauro", "gigante"]` |
+| `foto` | string | Caminho da imagem mostrada no `<dialog>` de detalhes (Atividade 4) | `"img/uberabatitan.webp"` |
+| `fotoAlt` | string | Texto alternativo da foto (aplicado com `setAttribute('alt', …)`) | `"Esqueleto montado de titanossauro…"` |
 | `descoberta` | objeto | Dados da descrição científica | veja abaixo |
 | `descoberta.ano` | number | Ano da descrição científica | `2008` |
 | `descoberta.local` | string | Local onde o material foi encontrado | `"Uberaba, Minas Gerais"` |
 | `descoberta.pais` | string | País do achado | `"Brasil"` |
 
 > Idades e comprimentos são **valores aproximados** (estimativas publicadas em fontes de divulgação científica, como a Wikipédia e o Natural History Museum de Londres); podem variar entre autores.
+
+## Atividade 4 — Site Integrado e Interativo
+Nesta etapa as três atividades anteriores foram integradas em **um único site com 5 páginas**, usando o padrão da aula: **o estado mora nos atributos do HTML (`aria-*`, `data-*`, `hidden`) e o visual mora no CSS**; o JavaScript só troca o valor dos atributos.
+
+- **Site publicado:** [https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/](https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/)
+- **Para testar localmente:** use o **Live Server** do VS Code (o `fetch` não funciona com duplo clique no HTML).
+
+### Estrutura dos arquivos
+| Arquivo | Papel |
+| :--- | :--- |
+| `index.html`, `sobre-paleontologia.html`, `catalogo.html`, `quiz.html`, `contato.html` | Estrutura e conteúdo (5 páginas, mesmo menu em todas) |
+| `estilo.css` | Variáveis de cor, tema claro/escuro, grid responsivo e estados por atributo |
+| `app.js` | Menu e tema (carregado em todas as páginas) |
+| `catalogo.js` | Catálogo: busca, filtros, ordenação, resumo, favoritos e `<dialog>` |
+| `contato.js` | Validação do formulário e lista de dinossauros vinda do JSON |
+| `quiz.js` | Funcionalidade extra: quiz |
+| `dados.json`, `perguntas.json` | Dados do catálogo e do quiz |
+| `img/` | Imagens e prints |
+
+Todos os scripts entram com `type="module"` no `<head>`. Não há `onclick`, `style=""` nem `<style>` no HTML e nenhum `innerHTML` nos scripts: os dados entram sempre por `textContent`.
+
+### Como atende aos requisitos
+| Requisito | Onde está |
+| :--- | :--- |
+| **≥ 3 páginas, menu consistente com `aria-current`** | 5 páginas com o mesmo menu; cada uma marca a própria página com `aria-current="page"` |
+| **Menu responsivo** com botão, `aria-expanded` e `hidden`, sem bibliotecas | `#btn-menu` + `#menu` em `app.js`. No celular o botão alterna `aria-expanded` e `hidden`; `Esc` fecha e devolve o foco ao botão. Acima de 768 px o menu fica sempre visível |
+| **Tema claro/escuro** com variáveis CSS e `data-tema`, salvo no `localStorage` | `:root` e `[data-tema="escuro"]` em `estilo.css`; `aplicarTema()` em `app.js` grava `data-tema` no `<html>` e `aria-pressed` no botão. Sem escolha salva, segue a preferência do sistema |
+| **Cards do JSON com `data-*`; filtros por botões com `dataset` e classe ativa** | Cartões recebem `data-id`, `data-periodo`, `data-grupo` e `data-brasil`; os botões de período usam `data-periodo`, a classe `ativo` e `aria-pressed` (`ativarPeriodo()`). O CSS usa `[data-periodo="…"]` para a cor da borda |
+| **Detalhe em `<dialog>` alterando `src`/`alt` com `setAttribute`** | `abrirDetalhes()` em `catalogo.js`: `img.setAttribute('src', …)`, `img.setAttribute('alt', …)` e `showModal()` |
+| **Formulário com `required`, `pattern`, `min`/`minlength`, `aria-invalid` e mensagens na tela** | `contato.html` + `contato.js`: `required`, `minlength`, `maxlength`, `type="email"`, `pattern` do celular, `min`/`max` de pessoas e `min` da data (gravado com `setAttribute`). O `checkValidity()` define `aria-invalid`, e cada campo mostra sua mensagem em português |
+| **HTML, CSS e JS separados** | Sem `onclick`/`style` inline |
+| **Lighthouse ≥ 90** | Veja a seção abaixo |
+| **README com prints, link e funcionalidade extra** | Este arquivo |
+
+### Funcionalidade extra: Quiz de Paleontologia
+A página `quiz.html` carrega 6 perguntas de `perguntas.json` com `fetch` + `async/await`. O resultado de cada alternativa fica no atributo `data-estado` (`correta` ou `errada`) e o CSS cuida das cores. O melhor resultado é guardado em JSON no `localStorage`.
+
+### Prints
+**Tema escuro com filtro por período (botão ativo) e resumo calculado:**
+![Tema escuro com filtro por período](img/a4-tema-escuro-filtro.png)
+
+**`<dialog>` de detalhes (src e alt alterados por JavaScript):**
+![Dialog de detalhes](img/a4-dialog.png)
+
+**Formulário com validação por atributos (`aria-invalid` + mensagens):**
+![Formulário com erros](img/a4-formulario-erros.png)
+
+**Menu responsivo aberto no celular:**
+![Menu no celular](img/a4-menu-celular.png)
+
+**Quiz:**
+![Quiz](img/a4-quiz.png)
+
+### Acessibilidade
+- Navegação completa só com teclado, com foco visível e link "Pular para o conteúdo".
+- Estados informados a leitores de tela por `aria-expanded`, `aria-pressed`, `aria-current`, `aria-invalid`, `aria-describedby` e regiões `aria-live`.
+- Contraste mínimo WCAG AA (4,5:1) conferido por script nos dois temas, nas 5 páginas.
+- Todos os campos têm `label`; todas as imagens têm `alt`.
+
+### Resultado no Lighthouse (site publicado)
+> Preencher depois de rodar o Lighthouse (DevTools → Lighthouse) na URL publicada, em modo claro e escuro.
+
+| Página | Desempenho | Acessibilidade | Boas práticas | SEO |
+| :--- | :---: | :---: | :---: | :---: |
+| `index.html` | | | | |
+| `catalogo.html` | | | | |
+| `contato.html` | | | | |
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Osso fossilizado estilizado sobre camadas de rocha">
+  <rect width="600" height="400" fill="#e7dcc6"/>
+  <g fill="none" stroke="#cdbd9d" stroke-width="3">
+    <path d="M0 290 Q150 270 300 292 T600 280"/>
+    <path d="M0 320 Q150 305 300 325 T600 315"/>
+    <path d="M0 350 Q150 338 300 356 T600 348"/>
+    <path d="M0 378 Q150 368 300 382 T600 376"/>
+  </g>
+  <g transform="rotate(-18 300 190)" fill="#f6efe0" stroke="#8d7a58" stroke-width="5" stroke-linejoin="round">
+    <rect x="150" y="172" width="300" height="36" rx="16"/>
+    <circle cx="140" cy="168" r="30"/>
+    <circle cx="140" cy="212" r="30"/>
+    <circle cx="460" cy="168" r="30"/>
+    <circle cx="460" cy="212" r="30"/>
+  </g>
+  <g fill="#8d7a58" opacity=".35">
+    <circle cx="90" cy="95" r="5"/><circle cx="520" cy="110" r="4"/><circle cx="470" cy="60" r="6"/><circle cx="130" cy="55" r="4"/>
+  </g>
+</svg>

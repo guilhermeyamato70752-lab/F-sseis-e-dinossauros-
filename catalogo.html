@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,8 @@
   }
   </script>
 
-  <script src="catalogo.js" defer></script>
+  <script src="catalogo.js" type="module"></script>
+  <script src="app.js" type="module"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -36,13 +37,17 @@
   <header>
     <div class="container topo">
       <h1>PaleoMundo: Fósseis e Dinossauros</h1>
-      <nav aria-label="Principal">
+      <div class="controles">
+        <button type="button" id="btn-menu" aria-expanded="false" aria-controls="menu" hidden><span aria-hidden="true">☰</span> Menu</button>
+        <button type="button" id="btn-tema" aria-pressed="false"><span aria-hidden="true" data-icone>🌙</span> Tema escuro</button>
+      </div>
+      <nav id="menu" aria-label="Principal">
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="sobre-paleontologia.html">Sobre e Sítios</a></li>
           <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
-          <li><a href="index.html#destaques">Destaques</a></li>
-          <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
     </div>
@@ -53,6 +58,16 @@
       <section aria-labelledby="t-catalogo">
         <h2 id="t-catalogo">Catálogo de Dinossauros</h2>
         <p>Dados carregados de um arquivo JSON próprio. Busque pelo nome, filtre por grupo, ordene e marque seus favoritos: eles continuam salvos quando você volta ao site.</p>
+
+        <div class="grupo-filtro" role="group" aria-labelledby="t-periodo">
+          <p id="t-periodo">Período da Era Mesozoica</p>
+          <div class="filtros-periodo" id="filtros-periodo">
+            <button type="button" data-periodo="todos" class="ativo" aria-pressed="true">Todos</button>
+            <button type="button" data-periodo="triassico" aria-pressed="false">Triássico</button>
+            <button type="button" data-periodo="jurassico" aria-pressed="false">Jurássico</button>
+            <button type="button" data-periodo="cretaceo" aria-pressed="false">Cretáceo</button>
+          </div>
+        </div>
 
         <form id="filtros" class="filtros" role="search" aria-label="Filtros do catálogo">
           <div class="campo">
@@ -121,9 +136,30 @@
         <li class="descoberta"></li>
       </ul>
       <ul class="tags"></ul>
-      <button type="button" class="fav" aria-pressed="false">☆ Favoritar</button>
+      <div class="acoes">
+        <button type="button" class="detalhes secundario">Ver detalhes</button>
+        <button type="button" class="fav" aria-pressed="false">☆ Favoritar</button>
+      </div>
     </li>
   </template>
+
+  <dialog id="detalhe" aria-labelledby="detalhe-titulo">
+    <img src="img/fossil-generico.svg" alt="" width="600" height="400">
+    <h3 id="detalhe-titulo">Detalhes</h3>
+    <p class="legenda-dialog" id="detalhe-cientifico"></p>
+    <dl>
+      <dt>Grupo</dt><dd id="d-grupo"></dd>
+      <dt>Período</dt><dd id="d-periodo"></dd>
+      <dt>Idade</dt><dd id="d-idade"></dd>
+      <dt>Comprimento</dt><dd id="d-tamanho"></dd>
+      <dt>Dieta</dt><dd id="d-dieta"></dd>
+      <dt>Descoberta</dt><dd id="d-descoberta"></dd>
+      <dt>Características</dt><dd id="d-tags"></dd>
+    </dl>
+    <form method="dialog">
+      <button type="submit" class="secundario">Fechar</button>
+    </form>
+  </dialog>
 
   <footer>
     <div class="container">

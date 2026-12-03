@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato e Visita Guiada | PaleoMundo</title>
+  <meta name="description" content="Fale com a curadoria do PaleoMundo ou agende uma visita guiada ao acervo de fósseis e dinossauros pelo formulário de contato.">
+  <link rel="canonical" href="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/contato.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contato e Visita Guiada | PaleoMundo">
+  <meta property="og:description" content="Envie uma pergunta ou agende uma visita guiada ao acervo de fósseis e dinossauros.">
+  <meta property="og:image" content="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/img/og-paleomundo.jpg">
+  <meta property="og:url" content="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/contato.html">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" href="icon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contato e Visita Guiada — PaleoMundo",
+    "description": "Formulário de contato e agendamento de visita guiada ao acervo de fósseis e dinossauros.",
+    "url": "https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/contato.html",
+    "inLanguage": "pt-BR"
+  }
+  </script>
+
+  <script src="app.js" type="module"></script>
+  <script src="contato.js" type="module"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container topo">
+      <h1>PaleoMundo: Fósseis e Dinossauros</h1>
+      <div class="controles">
+        <button type="button" id="btn-menu" aria-expanded="false" aria-controls="menu" hidden><span aria-hidden="true">☰</span> Menu</button>
+        <button type="button" id="btn-tema" aria-pressed="false"><span aria-hidden="true" data-icone>🌙</span> Tema escuro</button>
+      </div>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre-paleontologia.html">Sobre e Sítios</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="contato.html" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container pagina-simples">
+    <main id="conteudo">
+      <section aria-labelledby="t-contato">
+        <h2 id="t-contato">Contato e Visita Guiada</h2>
+        <p>Envie uma pergunta à curadoria ou combine uma visita ao acervo. Os campos marcados com <span aria-hidden="true">*</span><span class="sr-so">asterisco</span> são obrigatórios.</p>
+
+        <form id="form" novalidate>
+          <fieldset>
+            <legend>Seus dados</legend>
+
+            <div class="campo">
+              <label for="nome">Nome *</label>
+              <input id="nome" name="nome" type="text" required minlength="3" maxlength="60" autocomplete="name" aria-describedby="erro-nome">
+              <p class="erro-campo" id="erro-nome"></p>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail *</label>
+              <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="erro-email">
+              <p class="erro-campo" id="erro-email"></p>
+            </div>
+
+            <div class="campo">
+              <label for="cel">Celular *</label>
+              <input id="cel" name="cel" type="tel" required pattern="\(\d{2}\) \d{5}-\d{4}" placeholder="(34) 99999-0000" data-formato="(34) 99999-0000" autocomplete="tel" aria-describedby="ajuda-cel erro-cel">
+              <p class="ajuda" id="ajuda-cel">Formato: (34) 99999-0000</p>
+              <p class="erro-campo" id="erro-cel"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Visita guiada</legend>
+
+            <div class="campo">
+              <label for="interesse">Dinossauro de interesse *</label>
+              <select id="interesse" name="interesse" required aria-describedby="ajuda-interesse erro-interesse">
+                <option value="">Selecione…</option>
+                <option value="Outro assunto">Outro assunto</option>
+              </select>
+              <p class="ajuda" id="ajuda-interesse"></p>
+              <p class="erro-campo" id="erro-interesse"></p>
+            </div>
+
+            <div class="campo">
+              <label for="visitantes">Pessoas no grupo (1 a 20) *</label>
+              <input id="visitantes" name="visitantes" type="number" required min="1" max="20" step="1" inputmode="numeric" aria-describedby="erro-visitantes">
+              <p class="erro-campo" id="erro-visitantes"></p>
+            </div>
+
+            <div class="campo">
+              <label for="data">Data desejada (opcional)</label>
+              <input id="data" name="data" type="date" aria-describedby="erro-data">
+              <p class="erro-campo" id="erro-data"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Mensagem</legend>
+            <div class="campo">
+              <label for="mensagem">Sua pergunta ou observação *</label>
+              <textarea id="mensagem" name="mensagem" rows="4" required minlength="10" maxlength="500" aria-describedby="erro-mensagem"></textarea>
+              <p class="erro-campo" id="erro-mensagem"></p>
+            </div>
+          </fieldset>
+
+          <button type="submit">Enviar</button>
+          <button type="reset" class="secundario">Limpar</button>
+
+          <output id="msg" class="msg-form" aria-live="polite"></output>
+          <pre id="json" class="json" hidden></pre>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container">
+      <address>Contato: <a href="mailto:contato@paleomundo.exemplo.com">contato@paleomundo.exemplo.com</a></address>
+      <p><small>&copy; <time datetime="2026">2026</time> PaleoMundo · Linguagem de Script para Web</small></p>
+    </div>
+  </footer>
+</body>
+</html>

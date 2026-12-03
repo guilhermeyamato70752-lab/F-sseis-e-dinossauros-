@@ -49,3 +49,9 @@ Validação em `validator.schema.org`:
 
 ![Lighthouse antes](img/lighthouse-antes.png)
 ![Lighthouse depois](img/lighthouse-depois.png)
+
+## Atualização — Atividade 4
+- Três páginas novas com `title`, `meta description`, `canonical`, Open Graph e JSON-LD próprios: `catalogo.html` (Atividade 3), `quiz.html` e `contato.html`.
+- `sitemap.xml` com as 5 URLs do site.
+- Menu idêntico em todas as páginas, com links internos descritivos entre elas.
+

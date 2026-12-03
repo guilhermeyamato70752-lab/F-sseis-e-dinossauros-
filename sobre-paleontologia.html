@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,6 +28,7 @@
     "mainEntityOfPage": "https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/sobre-paleontologia.html"
   }
   </script>
+  <script src="app.js" type="module"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -35,13 +36,17 @@
   <header>
     <div class="container topo">
       <h1>PaleoMundo: Fósseis e Dinossauros</h1>
-      <nav aria-label="Principal">
+      <div class="controles">
+        <button type="button" id="btn-menu" aria-expanded="false" aria-controls="menu" hidden><span aria-hidden="true">☰</span> Menu</button>
+        <button type="button" id="btn-tema" aria-pressed="false"><span aria-hidden="true" data-icone>🌙</span> Tema escuro</button>
+      </div>
+      <nav id="menu" aria-label="Principal">
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="sobre-paleontologia.html" aria-current="page">Sobre e Sítios</a></li>
           <li><a href="catalogo.html">Catálogo</a></li>
-          <li><a href="index.html#destaques">Destaques</a></li>
-          <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
     </div>

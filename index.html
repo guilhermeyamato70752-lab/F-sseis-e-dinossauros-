@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,6 +32,7 @@
     ]
   }
   </script>
+  <script src="app.js" type="module"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -39,14 +40,17 @@
   <header>
     <div class="container topo">
       <h1>PaleoMundo: Fósseis e Dinossauros</h1>
-      <nav aria-label="Principal">
+      <div class="controles">
+        <button type="button" id="btn-menu" aria-expanded="false" aria-controls="menu" hidden><span aria-hidden="true">☰</span> Menu</button>
+        <button type="button" id="btn-tema" aria-pressed="false"><span aria-hidden="true" data-icone>🌙</span> Tema escuro</button>
+      </div>
+      <nav id="menu" aria-label="Principal">
         <ul>
           <li><a href="index.html" aria-current="page">Início</a></li>
           <li><a href="sobre-paleontologia.html">Sobre e Sítios</a></li>
           <li><a href="catalogo.html">Catálogo</a></li>
-          <li><a href="#destaques">Destaques</a></li>
-          <li><a href="#eras">Era Mesozoica</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
     </div>
@@ -125,27 +129,7 @@
 
       <section id="contato" aria-labelledby="t-contato">
         <h2 id="t-contato">Contato e Curadoria</h2>
-        <form action="#" method="post">
-          <fieldset>
-            <legend>Seus dados</legend>
-            <label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" autocomplete="name" required>
-
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-
-            <label for="data-visita">Data de referência</label>
-            <input id="data-visita" name="data_visita" type="date">
-          </fieldset>
-
-          <fieldset>
-            <legend>Mensagem</legend>
-            <label for="mensagem">Sua pergunta ou observação</label>
-            <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
-          </fieldset>
-
-          <button type="submit">Enviar</button>
-        </form>
+        <p>Tem uma pergunta sobre um fóssil ou quer organizar uma visita? Use o <a href="contato.html">formulário de contato e visita guiada</a>. Para testar seus conhecimentos, faça o <a href="quiz.html">quiz de paleontologia</a>.</p>
       </section>
     </main>
 

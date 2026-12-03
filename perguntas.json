@@ -1,0 +1,49 @@
+[
+  {
+    "id": 1,
+    "pergunta": "Qual é a ordem correta dos períodos da Era Mesozoica, do mais antigo para o mais recente?",
+    "opcoes": [
+      "Triássico, Jurássico, Cretáceo",
+      "Jurássico, Triássico, Cretáceo",
+      "Cretáceo, Jurássico, Triássico",
+      "Triássico, Cretáceo, Jurássico"
+    ],
+    "correta": 0,
+    "explicacao": "O Triássico começou há cerca de 252 milhões de anos, seguido pelo Jurássico e pelo Cretáceo, que terminou há 66 milhões de anos."
+  },
+  {
+    "id": 2,
+    "pergunta": "O titanossauro Uberabatitan ribeiroi foi descrito a partir de fósseis encontrados em qual município mineiro?",
+    "opcoes": ["Uberlândia", "Uberaba", "Araxá", "Prata"],
+    "correta": 1,
+    "explicacao": "Os fósseis foram encontrados em um corte da rodovia BR-050, em Uberaba (MG), e a espécie foi descrita em 2008."
+  },
+  {
+    "id": 3,
+    "pergunta": "Qual destes dinossauros viveu no Triássico e foi descrito a partir de fósseis do Rio Grande do Sul?",
+    "opcoes": ["Tiranossauro", "Staurikossauro", "Diplodoco", "Triceratope"],
+    "correta": 1,
+    "explicacao": "O Staurikosaurus pricei viveu há cerca de 225 milhões de anos e foi descrito em 1970, a partir de fósseis encontrados em Santa Maria (RS)."
+  },
+  {
+    "id": 4,
+    "pergunta": "Qual animal fóssil evidencia a ligação evolutiva entre dinossauros terópodes e aves modernas?",
+    "opcoes": ["Triceratops", "Spinosaurus", "Archaeopteryx", "Diplodocus"],
+    "correta": 2,
+    "explicacao": "O Archaeopteryx, do Jurássico Superior, tem penas preservadas e características de dinossauros terópodes."
+  },
+  {
+    "id": 5,
+    "pergunta": "O nome Triceratops significa “face de três chifres”. Quantos chifres ele tinha no rosto?",
+    "opcoes": ["2", "3", "4", "5"],
+    "correta": 1,
+    "explicacao": "Eram três chifres: dois grandes acima dos olhos e um menor sobre o focinho."
+  },
+  {
+    "id": 6,
+    "pergunta": "Qual destes dinossauros viveu no Jurássico?",
+    "opcoes": ["Tiranossauro", "Velociraptor", "Estegossauro", "Parassaurolofo"],
+    "correta": 2,
+    "explicacao": "O Estegossauro viveu há cerca de 152 milhões de anos, no Jurássico. Os outros três são do Cretáceo."
+  }
+]

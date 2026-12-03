@@ -1,4 +1,5 @@
-// catalogo.js — Atividade 3: catálogo dinâmico a partir de dados.json
+// catalogo.js — Atividade 3 (catálogo dinâmico a partir de dados.json)
+// + Atividade 4 (filtros por botões com data-*, <dialog> com src/alt dinâmicos)
 // Os dados entram na página sempre por textContent, para evitar XSS.
 
 const CHAVE_FAVORITOS = 'paleomundo:favoritos';
@@ -11,6 +12,8 @@ const erro = document.querySelector('#erro');
 const vazio = document.querySelector('#vazio');
 const modelo = document.querySelector('#tpl-dino');
 const selectCategoria = document.querySelector('#categoria');
+const filtrosPeriodo = document.querySelector('#filtros-periodo');
+const dialogo = document.querySelector('#detalhe');
 
 let dinossauros = [];
 const favoritos = new Set(lerFavoritos());
@@ -78,7 +81,9 @@ const numero = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 function criarCartao(d) {
   const cartao = modelo.content.firstElementChild.cloneNode(true);
   cartao.dataset.id = d.id;
-  cartao.dataset.brasil = d.brasil; // usado pelo CSS (borda destacada)
+  cartao.dataset.brasil = d.brasil; // usado pelo CSS (contorno dourado)
+  cartao.dataset.periodo = normalizar(d.periodo); // "triassico" | "jurassico" | "cretaceo": cor da borda no CSS
+  cartao.dataset.grupo = normalizar(d.grupo);
 
   cartao.querySelector('.nome').textContent = d.nome;
   cartao.querySelector('.cientifico em').textContent = d.nomeCientifico;
@@ -104,14 +109,16 @@ function criarCartao(d) {
   botao.setAttribute('aria-pressed', String(fav));
   botao.textContent = fav ? '★ Favorito' : '☆ Favoritar';
   botao.setAttribute('aria-label', `${fav ? 'Remover dos favoritos' : 'Favoritar'}: ${d.nome}`);
+  cartao.querySelector('.detalhes').setAttribute('aria-label', `Ver detalhes: ${d.nome}`);
   return cartao;
 }
 
 /* ---------- busca, filtro e ordenação ---------- */
 
 // minúsculas e sem acento: "tiranossauro" encontra "Tiranossauro", "ave" acha "Arqueoptérix"...
-const normalizar = (texto) =>
-  texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function normalizar(texto) {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 
 const ordenacoes = {
   'nome': (a, b) => a.nome.localeCompare(b.nome, 'pt-BR'),
@@ -131,15 +138,62 @@ function filtrar() {
   const dados = new FormData(filtros);
   const busca = normalizar(dados.get('busca').trim());
   const categoria = dados.get('categoria');
+  const periodo = periodoAtivo();
   const ordem = ordenacoes[dados.get('ordem')] ?? ordenacoes.nome;
 
   return dinossauros
     .filter((d) => textoBuscavel(d).includes(busca))
     .filter((d) => !categoria || d.grupo === categoria)
+    .filter((d) => periodo === 'todos' || normalizar(d.periodo) === periodo)
     .filter((d) => !dados.has('soBrasil') || d.brasil)
     .filter((d) => !dados.has('soFavoritos') || favoritos.has(d.id))
     .toSorted(ordem);
 }
+
+/* ---------- filtro por período: botões com data-periodo ---------- */
+
+// o botão "diz" qual filtro representa (data-periodo); o JS só lê esse valor
+function periodoAtivo() {
+  return filtrosPeriodo.querySelector('button.ativo')?.dataset.periodo ?? 'todos';
+}
+
+function ativarPeriodo(botao) {
+  for (const b of filtrosPeriodo.querySelectorAll('button[data-periodo]')) {
+    const ativo = b === botao;
+    b.classList.toggle('ativo', ativo);
+    b.setAttribute('aria-pressed', String(ativo));
+  }
+}
+
+/* ---------- <dialog> de detalhes ---------- */
+
+function abrirDetalhes(d) {
+  const img = dialogo.querySelector('img');
+  img.setAttribute('src', d.foto);
+  img.setAttribute('alt', d.fotoAlt);
+
+  dialogo.querySelector('#detalhe-titulo').textContent = d.nome;
+  dialogo.querySelector('#detalhe-cientifico').textContent = d.nomeCientifico;
+  dialogo.querySelector('#d-grupo').textContent = d.grupo;
+  dialogo.querySelector('#d-periodo').textContent = d.periodo;
+  dialogo.querySelector('#d-idade').textContent = `cerca de ${numero.format(d.idadeMa)} milhões de anos`;
+  dialogo.querySelector('#d-tamanho').textContent = `${numero.format(d.comprimentoM)} m`;
+  dialogo.querySelector('#d-dieta').textContent = d.dieta;
+  dialogo.querySelector('#d-descoberta').textContent =
+    `${d.descoberta.ano} · ${d.descoberta.local}, ${d.descoberta.pais}`;
+  dialogo.querySelector('#d-tags').textContent = d.tags.join(', ');
+
+  dialogo.showModal(); // fundo escuro, foco preso e Esc para fechar
+}
+
+// clicar no fundo escuro (fora da caixa) também fecha
+dialogo.addEventListener('click', (evento) => {
+  const caixa = dialogo.getBoundingClientRect();
+  const fora =
+    evento.clientX < caixa.left || evento.clientX > caixa.right ||
+    evento.clientY < caixa.top || evento.clientY > caixa.bottom;
+  if (fora) dialogo.close();
+});
 
 /* ---------- resumo com reduce ---------- */
 
@@ -180,9 +234,16 @@ function mostrar() {
 
 // um único ouvinte para todos os botões (delegação de eventos)
 lista.addEventListener('click', (evento) => {
+  const idDoCartao = () => Number(evento.target.closest('.cartao').dataset.id);
+
+  if (evento.target.closest('.detalhes')) {
+    abrirDetalhes(dinossauros.find((d) => d.id === idDoCartao()));
+    return;
+  }
+
   const botao = evento.target.closest('.fav');
   if (!botao) return;
-  const id = Number(botao.closest('.cartao').dataset.id);
+  const id = idDoCartao();
   if (favoritos.has(id)) favoritos.delete(id);
   else favoritos.add(id);
   salvarFavoritos();
@@ -191,9 +252,20 @@ lista.addEventListener('click', (evento) => {
   lista.querySelector(`.cartao[data-id="${id}"] .fav`)?.focus();
 });
 
+// um único ouvinte para os botões de período (delegação de eventos)
+filtrosPeriodo.addEventListener('click', (evento) => {
+  const botao = evento.target.closest('button[data-periodo]');
+  if (!botao) return;
+  ativarPeriodo(botao);
+  mostrar();
+});
+
 filtros.addEventListener('input', mostrar);
 filtros.addEventListener('submit', (evento) => evento.preventDefault());
 // o "reset" dispara antes de os campos voltarem ao valor inicial
-filtros.addEventListener('reset', () => setTimeout(mostrar));
+filtros.addEventListener('reset', () => {
+  ativarPeriodo(filtrosPeriodo.querySelector('button[data-periodo="todos"]'));
+  setTimeout(mostrar);
+});
 
 carregar();

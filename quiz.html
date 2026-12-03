@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz de Paleontologia e Dinossauros | PaleoMundo</title>
+  <meta name="description" content="Teste seus conhecimentos com um quiz de paleontologia sobre dinossauros, fósseis e a Era Mesozoica, incluindo os dinossauros do Brasil.">
+  <link rel="canonical" href="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/quiz.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quiz de Paleontologia e Dinossauros | PaleoMundo">
+  <meta property="og:description" content="Quiz com perguntas sobre dinossauros, fósseis e a Era Mesozoica.">
+  <meta property="og:image" content="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/img/og-paleomundo.jpg">
+  <meta property="og:url" content="https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/quiz.html">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" href="icon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Quiz de Paleontologia — PaleoMundo",
+    "description": "Quiz interativo sobre dinossauros, fósseis e a Era Mesozoica.",
+    "url": "https://guilhermeyamato70752-lab.github.io/F-sseis-e-dinossauros-/quiz.html",
+    "inLanguage": "pt-BR"
+  }
+  </script>
+
+  <script src="app.js" type="module"></script>
+  <script src="quiz.js" type="module"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container topo">
+      <h1>PaleoMundo: Fósseis e Dinossauros</h1>
+      <div class="controles">
+        <button type="button" id="btn-menu" aria-expanded="false" aria-controls="menu" hidden><span aria-hidden="true">☰</span> Menu</button>
+        <button type="button" id="btn-tema" aria-pressed="false"><span aria-hidden="true" data-icone>🌙</span> Tema escuro</button>
+      </div>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre-paleontologia.html">Sobre e Sítios</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="quiz.html" aria-current="page">Quiz</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container pagina-simples">
+    <main id="conteudo">
+      <section aria-labelledby="t-quiz">
+        <h2 id="t-quiz">Quiz de Paleontologia</h2>
+        <p>Teste o que você aprendeu sobre fósseis, dinossauros e a Era Mesozoica. As perguntas são carregadas de um arquivo JSON.</p>
+
+        <p id="quiz-erro-carga" class="aviso aviso-erro" role="alert" hidden></p>
+
+        <div id="quiz" hidden>
+          <div class="quiz-barra">
+            <span id="quiz-progresso"></span>
+            <span id="quiz-melhor"></span>
+          </div>
+
+          <form id="quiz-form" class="quiz" novalidate>
+            <fieldset id="quiz-campo">
+              <legend id="quiz-pergunta"></legend>
+              <div id="quiz-opcoes"></div>
+            </fieldset>
+            <p class="erro-campo" id="quiz-erro" role="alert"></p>
+
+            <div class="quiz-botoes">
+              <button type="submit" id="quiz-responder">Responder</button>
+              <button type="button" id="quiz-proxima" class="secundario" hidden>Próxima pergunta</button>
+            </div>
+            <p id="quiz-feedback" class="quiz-feedback msg-form" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div id="quiz-final" class="aviso" hidden>
+          <h3 id="quiz-resultado" tabindex="-1"></h3>
+          <p id="quiz-recorde"></p>
+          <button type="button" id="quiz-reiniciar">Jogar de novo</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container">
+      <address>Contato: <a href="mailto:contato@paleomundo.exemplo.com">contato@paleomundo.exemplo.com</a></address>
+      <p><small>&copy; <time datetime="2026">2026</time> PaleoMundo · Linguagem de Script para Web</small></p>
+    </div>
+  </footer>
+</body>
+</html>

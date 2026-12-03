@@ -9,8 +9,18 @@
     "comprimentoM": 12.3,
     "dieta": "Carnívoro",
     "brasil": false,
-    "tags": ["predador", "bípede", "dentes serrilhados"],
-    "descoberta": { "ano": 1905, "local": "Montana", "pais": "EUA" }
+    "tags": [
+      "predador",
+      "bípede",
+      "dentes serrilhados"
+    ],
+    "descoberta": {
+      "ano": 1905,
+      "local": "Montana",
+      "pais": "EUA"
+    },
+    "foto": "img/trex-cranio.webp",
+    "fotoAlt": "Crânio fossilizado de Tyrannosaurus rex com dentes serrilhados exposto em museu"
   },
   {
     "id": 2,
@@ -22,8 +32,18 @@
     "comprimentoM": 26,
     "dieta": "Herbívoro",
     "brasil": true,
-    "tags": ["titanossauro", "gigante", "Uberaba"],
-    "descoberta": { "ano": 2008, "local": "Uberaba, Minas Gerais", "pais": "Brasil" }
+    "tags": [
+      "titanossauro",
+      "gigante",
+      "Uberaba"
+    ],
+    "descoberta": {
+      "ano": 2008,
+      "local": "Uberaba, Minas Gerais",
+      "pais": "Brasil"
+    },
+    "foto": "img/uberabatitan.webp",
+    "fotoAlt": "Esqueleto montado de titanossauro de grande porte em exposição"
   },
   {
     "id": 3,
@@ -35,8 +55,18 @@
     "comprimentoM": 13,
     "dieta": "Herbívoro",
     "brasil": true,
-    "tags": ["titanossauro", "Peirópolis", "Uberaba"],
-    "descoberta": { "ano": 2005, "local": "Peirópolis, Uberaba (MG)", "pais": "Brasil" }
+    "tags": [
+      "titanossauro",
+      "Peirópolis",
+      "Uberaba"
+    ],
+    "descoberta": {
+      "ano": 2005,
+      "local": "Peirópolis, Uberaba (MG)",
+      "pais": "Brasil"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 4,
@@ -48,8 +78,17 @@
     "comprimentoM": 12,
     "dieta": "Herbívoro",
     "brasil": true,
-    "tags": ["titanossauro", "Minas Gerais"],
-    "descoberta": { "ano": 2006, "local": "Prata, Minas Gerais", "pais": "Brasil" }
+    "tags": [
+      "titanossauro",
+      "Minas Gerais"
+    ],
+    "descoberta": {
+      "ano": 2006,
+      "local": "Prata, Minas Gerais",
+      "pais": "Brasil"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 5,
@@ -61,8 +100,18 @@
     "comprimentoM": 2,
     "dieta": "Carnívoro",
     "brasil": true,
-    "tags": ["primitivo", "bípede", "Rio Grande do Sul"],
-    "descoberta": { "ano": 1970, "local": "Santa Maria, Rio Grande do Sul", "pais": "Brasil" }
+    "tags": [
+      "primitivo",
+      "bípede",
+      "Rio Grande do Sul"
+    ],
+    "descoberta": {
+      "ano": 1970,
+      "local": "Santa Maria, Rio Grande do Sul",
+      "pais": "Brasil"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 6,
@@ -74,8 +123,18 @@
     "comprimentoM": 9,
     "dieta": "Herbívoro",
     "brasil": false,
-    "tags": ["três chifres", "ceratopsídeo", "quadrúpede"],
-    "descoberta": { "ano": 1889, "local": "Wyoming", "pais": "EUA" }
+    "tags": [
+      "três chifres",
+      "ceratopsídeo",
+      "quadrúpede"
+    ],
+    "descoberta": {
+      "ano": 1889,
+      "local": "Wyoming",
+      "pais": "EUA"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 7,
@@ -87,8 +146,18 @@
     "comprimentoM": 9,
     "dieta": "Herbívoro",
     "brasil": false,
-    "tags": ["placas dorsais", "espinhos na cauda", "quadrúpede"],
-    "descoberta": { "ano": 1877, "local": "Colorado", "pais": "EUA" }
+    "tags": [
+      "placas dorsais",
+      "espinhos na cauda",
+      "quadrúpede"
+    ],
+    "descoberta": {
+      "ano": 1877,
+      "local": "Colorado",
+      "pais": "EUA"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 8,
@@ -100,8 +169,17 @@
     "comprimentoM": 10,
     "dieta": "Herbívoro",
     "brasil": false,
-    "tags": ["crista oca", "hadrossauro"],
-    "descoberta": { "ano": 1922, "local": "Alberta", "pais": "Canadá" }
+    "tags": [
+      "crista oca",
+      "hadrossauro"
+    ],
+    "descoberta": {
+      "ano": 1922,
+      "local": "Alberta",
+      "pais": "Canadá"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 9,
@@ -113,8 +191,18 @@
     "comprimentoM": 2,
     "dieta": "Carnívoro",
     "brasil": false,
-    "tags": ["pequeno", "garra em foice", "deserto"],
-    "descoberta": { "ano": 1924, "local": "Deserto de Gobi", "pais": "Mongólia" }
+    "tags": [
+      "pequeno",
+      "garra em foice",
+      "deserto"
+    ],
+    "descoberta": {
+      "ano": 1924,
+      "local": "Deserto de Gobi",
+      "pais": "Mongólia"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 10,
@@ -126,8 +214,18 @@
     "comprimentoM": 14,
     "dieta": "Carnívoro",
     "brasil": false,
-    "tags": ["vela dorsal", "semiaquático", "gigante"],
-    "descoberta": { "ano": 1915, "local": "Oásis de Bahariya", "pais": "Egito" }
+    "tags": [
+      "vela dorsal",
+      "semiaquático",
+      "gigante"
+    ],
+    "descoberta": {
+      "ano": 1915,
+      "local": "Oásis de Bahariya",
+      "pais": "Egito"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 11,
@@ -139,8 +237,17 @@
     "comprimentoM": 8.5,
     "dieta": "Carnívoro",
     "brasil": false,
-    "tags": ["predador", "bípede"],
-    "descoberta": { "ano": 1877, "local": "Colorado", "pais": "EUA" }
+    "tags": [
+      "predador",
+      "bípede"
+    ],
+    "descoberta": {
+      "ano": 1877,
+      "local": "Colorado",
+      "pais": "EUA"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 12,
@@ -152,8 +259,18 @@
     "comprimentoM": 25,
     "dieta": "Herbívoro",
     "brasil": false,
-    "tags": ["pescoço longo", "cauda de chicote", "gigante"],
-    "descoberta": { "ano": 1878, "local": "Colorado", "pais": "EUA" }
+    "tags": [
+      "pescoço longo",
+      "cauda de chicote",
+      "gigante"
+    ],
+    "descoberta": {
+      "ano": 1878,
+      "local": "Colorado",
+      "pais": "EUA"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 13,
@@ -165,8 +282,18 @@
     "comprimentoM": 22,
     "dieta": "Herbívoro",
     "brasil": false,
-    "tags": ["pescoço longo", "patas dianteiras longas", "gigante"],
-    "descoberta": { "ano": 1903, "local": "Colorado", "pais": "EUA" }
+    "tags": [
+      "pescoço longo",
+      "patas dianteiras longas",
+      "gigante"
+    ],
+    "descoberta": {
+      "ano": 1903,
+      "local": "Colorado",
+      "pais": "EUA"
+    },
+    "foto": "img/fossil-generico.svg",
+    "fotoAlt": "Ilustração genérica de um osso fossilizado sobre camadas de rocha; não é uma imagem específica deste dinossauro"
   },
   {
     "id": 14,
@@ -178,7 +305,17 @@
     "comprimentoM": 0.5,
     "dieta": "Carnívoro",
     "brasil": false,
-    "tags": ["penas", "ave primitiva", "transição evolutiva"],
-    "descoberta": { "ano": 1861, "local": "Baviera", "pais": "Alemanha" }
+    "tags": [
+      "penas",
+      "ave primitiva",
+      "transição evolutiva"
+    ],
+    "descoberta": {
+      "ano": 1861,
+      "local": "Baviera",
+      "pais": "Alemanha"
+    },
+    "foto": "img/archaeopteryx.webp",
+    "fotoAlt": "Fóssil em calcário mostrando estrutura óssea e penas preservadas"
   }
 ]
