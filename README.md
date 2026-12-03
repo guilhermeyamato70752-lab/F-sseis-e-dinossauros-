@@ -15,6 +15,7 @@ Nesta etapa foi desenvolvida a página inicial do projeto utilizando exclusivame
 
 ### Validação W3C
 ![Print do validador W3C com zero erros](img/validacao-w3c.png)
+![Print do validador W3C com zero erros](img/validacao-w3c-catalogo.png)
 
 ## Atividade 2 — SEO Técnico
 Nesta etapa o site recebeu otimizações de SEO técnico, documentadas em detalhe no relatório [SEO.md](SEO.md):
@@ -27,6 +28,7 @@ Nesta etapa o site recebeu otimizações de SEO técnico, documentadas em detalh
 ### Validação do JSON-LD
 ![Validação do JSON-LD da página inicial](img/validacao-schema-index.png)
 ![Validação do JSON-LD da página Sobre](img/validacao-schema-sobre.png)
+![Validação do JSON-LD da página catalogo](img/validacao-schema-catalogo.png)
 
 ### Resultado no Lighthouse
 Os valores completos (antes e depois) estão no [SEO.md](SEO.md).

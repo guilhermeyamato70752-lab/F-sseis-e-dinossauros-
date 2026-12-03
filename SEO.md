@@ -23,7 +23,7 @@ Validação em `validator.schema.org`:
 
 ![Validação do JSON-LD da página inicial](img/validacao-schema-index.png)
 ![Validação do JSON-LD da página Sobre](img/validacao-schema-sobre.png)
-
+![Validação do JSON-LD da página catalogo](img/validacao-schema-catalogo.png)
 ## Decisões de otimização
 
 - **Título e descrição únicos por página**, cada um voltado a uma palavra-chave diferente, com `canonical` próprio em cada página.
